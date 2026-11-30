@@ -1,0 +1,25 @@
+{
+  "values": [
+    {
+      "metric": "return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": 0.008838383838383868,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "realized_vol_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 1.4344626973602783e-05,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    }
+  ],
+  "warnings": []
+}

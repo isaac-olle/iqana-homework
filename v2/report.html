@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f1">
+  <title>Iqana · Market Research</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #30352a;
+      background: #eee8d8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --green: #6c7850;
+      --green-dark: #596247;
+      --muted: #727561;
+      --line: #d5cfba;
+      --paper: #f8f4e9;
+      --orange: #d97858;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 1120px); margin: 0 auto; padding: 2rem 0 5rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.2rem; color: #596247; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; color: #fffdf4; background: var(--orange); font-size: 1rem; }
+    .browser-tabs { display:flex; align-items:end; gap:.3rem; padding:.45rem .45rem 0; border-radius:10px 10px 0 0; background:#e5dfd0; }
+    .browser-tab { position:relative; min-width:10rem; padding:.65rem 1rem; border:0; border-radius:9px 9px 0 0; color:#676858; background:#d8d1c1; text-align:left; font-size:.9rem; font-weight:650; }
+    .browser-tab:hover:not(:disabled) { color:var(--green-dark); background:#eee9dd; }
+    .browser-tab[aria-selected="true"] { color:#30352a; background:var(--paper); }
+    .browser-tab[aria-selected="true"]::after { position:absolute; right:0; bottom:-2px; left:0; height:3px; background:var(--paper); content:""; }
+    .page-header { padding:1.75rem 0 1.25rem; }
+    .eyebrow { color: var(--green); font-size: .7rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: .35rem 0 .4rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -.045em; }
+    .intro { max-width: 38rem; margin: 0 0 2rem; color: var(--muted); }
+    form, .panel { padding: clamp(1.1rem, 4vw, 1.75rem); border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    label { display: block; margin-bottom: .65rem; font-weight: 650; }
+    textarea { display: block; width: 100%; min-height: 120px; resize: vertical; padding: .8rem .9rem; border: 1px solid #cbd4cc; border-radius: 7px; color: inherit; background: #fff; font: inherit; }
+    textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #9ac7ad; outline-offset: 2px; }
+    textarea::placeholder { color: #89938c; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+    .hint { margin: 0; color: var(--muted); font-size: .875rem; }
+    button { padding: .65rem 1rem; border: 0; border-radius: 7px; color: white; background: var(--green); font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover:not(:disabled) { background: var(--green-dark); }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { min-height: 1.6em; margin: .7rem 0; color: var(--muted); }
+    #status.error { color: #9f302a; }
+    #result { margin-top: 1.5rem; }
+    #result h2 { margin: 0 0 1rem; font-size: 1.35rem; letter-spacing: -.02em; }
+    #report { overflow-wrap: anywhere; }
+    .markdown > :first-child { margin-top: 0; }
+    .markdown h2, .markdown h3, .markdown h4, .markdown h5 { margin: 1.4rem 0 .5rem; letter-spacing: -.01em; line-height: 1.25; }
+    .markdown h2, .markdown h3 { font-size: 1.2rem; }
+    .markdown h4 { font-size: 1.05rem; }
+    .markdown h5 { font-size: .95rem; }
+    .markdown p { margin: .6rem 0; line-height: 1.55; }
+    .markdown ul, .markdown ol { margin: .5rem 0 .8rem; padding-left: 1.4rem; line-height: 1.5; }
+    .markdown li { margin: .2rem 0; }
+    .markdown code { padding: .05rem .3rem; border-radius: 4px; background: #efeadb; font-size: .9em; overflow-wrap: anywhere; }
+    .markdown hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
+    .markdown .table-wrap { overflow-x: auto; margin: .8rem 0; }
+    .markdown table { border-collapse: collapse; font-size: .9rem; min-width: 100%; }
+    .markdown th, .markdown td { padding: .4rem .6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    .markdown th { font-weight: 600; background: #f3eedf; }
+    .markdown th.right, .markdown td.right { text-align: right; font-variant-numeric: tabular-nums; }
+    #gaps { margin-top: 1.5rem; padding: 1rem; border-radius: 7px; background: #f5dfd1; }
+    #gaps h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    #gaps ul { margin: 0; padding-left: 1.2rem; }
+    .quality-panel { margin-top:1rem; padding:1rem; border-radius:7px; background:#f7e9c9; }
+    .quality-panel h3 { margin:0 0 .4rem; font-size:1rem; }
+    .quality-guide { margin:.25rem 0 .65rem; color:#685d42; font-size:.8rem; }
+    .quality-panel ul { margin:0; padding-left:1.2rem; }
+    #series-quality { margin-top:.4rem; color:#85552b; font-size:.82rem; }
+    #series-quality-note { margin:.75rem 0 0; color:var(--muted); font-size:.78rem; }
+    .monitoring { margin-top:1.5rem; padding:1rem; border:1px solid var(--line); border-radius:8px; background:#f3f1e7; }
+    .monitoring h3 { margin:0 0 .6rem; font-size:1rem; }
+    .monitoring-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; }
+    .monitoring-item { padding:.65rem; border-radius:6px; background:#fffdf7; }
+    .monitoring-item.cost-highlight { background:var(--green-dark); color:#fffdf4; }
+    .monitoring-item.cost-highlight span { color:#e4e6d9; }
+    .monitoring-item.cost-highlight strong { display:block; margin-top:.1rem; font-size:1.12rem; }
+    .monitoring-item span { display:block; color:var(--muted); font-size:.75rem; }
+    .monitoring-item strong { font-variant-numeric:tabular-nums; }
+    .monitoring-links { margin:.7rem 0 0; font-size:.85rem; }
+    .monitoring a { color:var(--green-dark); }
+    details { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    summary { width: fit-content; color: var(--green); font-weight: 600; cursor: pointer; }
+    pre { max-height: 28rem; overflow: auto; padding: 1rem; border-radius: 7px; background: #f5f6f3; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .dashboard { margin: 2rem 0; }
+    .dashboard h2 { margin: 0; font-size: 1.35rem; }
+    .dashboard-head { display:flex; justify-content:space-between; align-items:start; gap:1rem; margin-bottom:1.2rem; }
+    .dashboard-head p { margin:.25rem 0 0; color:var(--muted); }
+    .controls { display:grid; grid-template-columns: minmax(13rem,2fr) minmax(13rem,2fr) 1fr 1fr; gap:.8rem; align-items:end; }
+    .controls label { margin:0; font-size:.8rem; }
+    .controls select, .controls input { display:block; width:100%; margin-top:.3rem; padding:.55rem; border:1px solid var(--line); border-radius:6px; background:white; color:inherit; font:inherit; }
+    .chart-wrap { margin-top:1.5rem; min-height:300px; }
+    #chart { display:block; width:100%; height:320px; overflow:visible; }
+    .chart-grid { stroke:#e3ddcc; stroke-width:1; }
+    .chart-line { fill:none; stroke:var(--green); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .chart-label { fill:var(--muted); font:12px system-ui,sans-serif; }
+    .chart-note { color:var(--muted); font-size:.85rem; }
+    .series-meta { display:flex; justify-content:space-between; gap:1rem; color:var(--muted); font-size:.82rem; }
+    .history-toolbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1.2rem 0; }
+    .history-toolbar p { margin:0; color:var(--muted); }
+    .history-list { display:grid; gap:.7rem; }
+    .history-card { display:grid; grid-template-columns:minmax(14rem,1.4fr) minmax(15rem,1fr) auto; align-items:center; gap:1.2rem; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:9px; background:var(--paper); }
+    .history-card h3 { margin:0; font-size:1rem; }
+    .history-card p { margin:.2rem 0 0; color:var(--muted); font-size:.88rem; }
+    .history-card button { flex:none; }
+    .history-stats { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .history-stat { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .55rem; border-radius:999px; background:#f3f1e7; color:#4d5545; font-size:.78rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .history-stat strong { color:var(--ink); font-weight:650; }
+    .status-pill { display:inline-flex; padding:.16rem .45rem; border-radius:999px; background:#e9eee2; color:var(--green-dark); font-size:.67rem; letter-spacing:.04em; vertical-align:middle; }
+    .status-pill.failed { background:#f8e5df; color:#8d3c28; }
+    .status-pill.running { background:#fbefcf; color:#765515; }
+    #history-detail { margin-top:1.2rem; }
+    .history-viewer #history-detail { margin-top:0; }
+    #history-report { max-height:55vh; overflow:auto; padding:1rem; border:1px solid var(--line); border-radius:8px; background:#fffdf7; overflow-wrap:anywhere; scroll-behavior:smooth; }
+    .history-empty { margin:0; color:var(--muted); }
+    .history-section-title { margin:1.5rem 0 .65rem; font-size:1.05rem; }
+    .history-meta { margin:.2rem 0 1rem; color:var(--muted); font-size:.88rem; }
+    .history-links { display:flex; gap:1rem; margin-top:1rem; font-size:.88rem; }
+    .history-links a { color:var(--green-dark); }
+    .history-breakdown { margin-top:1.1rem; padding-top:.9rem; border-top:1px solid var(--line); }
+    .history-breakdown h4 { margin:0 0 .7rem; font-size:.9rem; }
+    .stage-list { display:grid; gap:.55rem; }
+    .stage-row { display:grid; grid-template-columns:minmax(8rem,.8fr) minmax(7rem,1fr) minmax(10rem,1.1fr); align-items:center; gap:.8rem; padding:.6rem .7rem; border-radius:7px; background:#fffdf7; }
+    .stage-name { font-size:.84rem; font-weight:650; }
+    .stage-calls { display:block; margin-top:.12rem; color:var(--muted); font-size:.72rem; font-weight:400; }
+    .stage-bar-track { height:6px; overflow:hidden; border-radius:8px; background:#e7e4d8; }
+    .stage-bar { height:100%; border-radius:inherit; background:var(--green); }
+    .stage-time { display:block; margin-top:.3rem; color:var(--muted); font-size:.72rem; font-variant-numeric:tabular-nums; }
+    .stage-cost { text-align:right; font-size:.82rem; font-weight:650; font-variant-numeric:tabular-nums; }
+    .stage-cost small { display:block; margin-top:.12rem; color:var(--muted); font-size:.7rem; font-weight:400; }
+
+    @media (max-width: 520px) {
+      main { padding-top: 2rem; }
+      .form-footer { align-items: stretch; flex-direction: column; }
+      button { width: 100%; }
+      .controls { grid-template-columns:1fr 1fr; }
+      .dashboard-head { display:block; }
+      .monitoring-grid { grid-template-columns:repeat(2,1fr); }
+      .browser-tab { width:auto; min-width:0; flex:1; padding-inline:.65rem; font-size:.82rem; }
+      .history-card { grid-template-columns:1fr; align-items:stretch; }
+      .history-card button { width:100%; }
+      .stage-row { grid-template-columns:minmax(6rem,.8fr) minmax(5rem,1fr) minmax(6rem,.8fr); gap:.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">i</span><span>Iqana</span></div>
+      <nav class="browser-tabs" role="tablist" aria-label="Reports">
+        <button class="browser-tab" id="generate-tab" type="button" role="tab" aria-selected="true" aria-controls="generate-panel">Generate report</button>
+        <button class="browser-tab" id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1">Report history</button>
+      </nav>
+    </header>
+
+    <section id="generate-panel" class="tab-panel" role="tabpanel" aria-labelledby="generate-tab">
+      <div class="page-header">
+      <div class="eyebrow">Market research</div>
+      <h1>Generate a report</h1>
+      <p class="intro">Describe the asset, date range, and what you want to understand. The report will use the available data sources.</p>
+      </div>
+
+    <section class="panel dashboard" aria-labelledby="dashboard-title">
+      <div class="dashboard-head">
+        <div><h2 id="dashboard-title">Explore the data</h2><p>Select a source, metric, and date range.</p></div>
+        <div class="eyebrow">Daily view · UTC</div>
+      </div>
+      <div class="controls">
+        <label>File<select id="data-file" aria-label="Data file"></select></label>
+        <label>Metric / column<select id="data-column" aria-label="Metric column"></select></label>
+        <label>From<input id="data-start" type="date"></label>
+        <label>To<input id="data-end" type="date"></label>
+      </div>
+      <p id="data-status" class="chart-note" role="status" aria-live="polite">Loading data catalog…</p>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 1000 320" role="img" aria-label="Selected metric over time"></svg></div>
+      <div class="series-meta"><span id="coverage"></span><span id="aggregation"></span></div>
+          <p id="series-quality-note" hidden>Severity describes impact on the affected data, not whether the report stops: ERROR marks unreliable or excluded values; WARNING marks usable but incomplete data; INFO means no material value change. Other valid data is still analyzed.</p>
+          <ul id="series-quality"></ul>
+    </section>
+
+    <form id="request-form">
+      <label for="prompt">What report do you need?</label>
+      <textarea id="prompt" maxlength="16000" required placeholder="Create a report on BTC from 2020 through 2025, focusing on volume and on-chain valuation."></textarea>
+      <div class="form-footer">
+        <p class="hint">Include the market, dates, and topics you are interested in.</p>
+        <button type="submit">Generate report</button>
+      </div>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="panel" aria-labelledby="report-title" hidden>
+      <h2 id="report-title">Report</h2>
+      <div id="report" class="markdown"></div>
+      <section id="gaps" aria-labelledby="gaps-title" hidden>
+        <h3 id="gaps-title">Missing information</h3>
+        <ul></ul>
+      </section>
+      <section id="report-quality" class="quality-panel" aria-labelledby="quality-title" hidden>
+        <h3 id="quality-title">CSV data quality</h3>
+        <p id="report-quality-note" class="quality-guide" hidden>Severity describes impact on the affected data, not whether the report stops: ERROR marks unreliable or excluded values; WARNING marks usable but incomplete data; INFO means no material value change. Other valid data is still analyzed.</p>
+        <ul></ul>
+      </section>
+      <section id="monitoring" class="monitoring" aria-labelledby="monitoring-title" hidden>
+        <h3 id="monitoring-title">Run monitoring</h3>
+        <div class="monitoring-grid">
+          <div class="monitoring-item"><span>Total time</span><strong id="run-time">—</strong></div>
+          <div class="monitoring-item cost-highlight"><span>Estimated cost (USD)</span><strong id="run-cost">—</strong></div>
+          <div class="monitoring-item"><span>Total tokens</span><strong id="run-tokens">—</strong></div>
+          <div class="monitoring-item"><span>Model calls</span><strong id="run-calls">—</strong></div>
+        </div>
+        <p class="monitoring-links"><a id="run-events" target="_blank" rel="noreferrer">Monitoring events</a> · <a id="run-usage" target="_blank" rel="noreferrer">Usage summary</a></p>
+      </section>
+      <details>
+        <summary>Sources, calculations, and reviews</summary>
+        <pre></pre>
+      </details>
+    </section>
+    </section>
+
+    <section id="history-panel" class="tab-panel" role="tabpanel" aria-labelledby="history-tab" hidden>
+      <div class="page-header">
+        <div class="eyebrow">Your workspace</div>
+        <h1>Report history</h1>
+        <p class="intro">Open a previously generated report and review its monitoring details.</p>
+      </div>
+      <div class="history-toolbar">
+        <p id="history-status" role="status" aria-live="polite">Loading reports…</p>
+        <button id="refresh-history" type="button">Refresh</button>
+      </div>
+      <section class="panel history-viewer" aria-labelledby="history-viewer-title">
+        <h2 id="history-viewer-title">Report viewer</h2>
+        <p id="history-empty" class="history-empty">Select a report from the history below to read it here. The report pane scrolls independently.</p>
+      <section id="history-detail" aria-live="polite" hidden>
+        <h2 id="history-title"></h2>
+        <p id="history-meta" class="history-meta"></p>
+        <div id="history-report" class="markdown"></div>
+        <section id="history-agent-errors" class="quality-panel" hidden>
+          <h3>Agent errors and review feedback</h3><ul></ul>
+        </section>
+        <section id="history-gaps" hidden><h3>Missing information</h3><ul></ul></section>
+        <section id="history-quality" class="quality-panel" hidden>
+          <h3>CSV data quality</h3>
+          <p class="quality-guide">Severity describes impact on the affected data, not whether the report stops: ERROR marks unreliable or excluded values; WARNING marks usable but incomplete data; INFO means no material value change. Other valid data is still analyzed.</p>
+          <ul></ul>
+        </section>
+        <section class="monitoring" id="history-monitoring" hidden>
+          <h3>Run monitoring</h3>
+          <div class="monitoring-grid">
+            <div class="monitoring-item"><span>Total time</span><strong id="history-time">—</strong></div>
+            <div class="monitoring-item cost-highlight"><span>Estimated cost (USD)</span><strong id="history-cost">—</strong></div>
+            <div class="monitoring-item"><span>Total tokens</span><strong id="history-tokens">—</strong></div>
+            <div class="monitoring-item"><span>Model calls</span><strong id="history-calls">—</strong></div>
+          </div>
+          <div class="history-breakdown">
+            <h4>Cost and model time by step</h4>
+            <div class="stage-list" id="history-stages"></div>
+          </div>
+          <p class="history-links"><a id="history-events" target="_blank" rel="noreferrer">Monitoring events</a><a id="history-usage" target="_blank" rel="noreferrer">Usage summary</a></p>
+        </section>
+      </section>
+      </section>
+      <h2 class="history-section-title">Saved reports</h2>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector('#request-form');
+    const prompt = document.querySelector('#prompt');
+    const button = form.querySelector('button');
+    const status = document.querySelector('#status');
+    const result = document.querySelector('#result');
+    const gaps = document.querySelector('#gaps');
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const historyList = document.querySelector('#history-list');
+    const historyStatus = document.querySelector('#history-status');
+    const historyDetail = document.querySelector('#history-detail');
+    const historyEmpty = document.querySelector('#history-empty');
+    const historyViewer = document.querySelector('.history-viewer');
+
+    // Renders the Markdown the Reporter writes. The text is escaped first, so the model's output can
+    // never inject HTML: only the elements built below reach the page.
+    function renderMarkdown(source) {
+      const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const inline = text => escapeHtml(text)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+      const cells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+      const isSeparator = row => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(row);
+      const isBlock = row => /^(#{1,4})\s/.test(row) || /^\s*([-*]|\d+[.)])\s+/.test(row) || row.trim().startsWith('|') || /^\s*(-{3,}|\*{3,})\s*$/.test(row);
+      const lines = String(source ?? '').replace(/\r\n/g, '\n').split('\n');
+      const html = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        if (!line.trim()) { i++; continue; }
+        const heading = line.match(/^(#{1,4})\s+(.*)$/);
+        if (heading) { const level = heading[1].length + 1; html.push(`<h${level}>${inline(heading[2])}</h${level}>`); i++; continue; }
+        if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { html.push('<hr>'); i++; continue; }
+        if (line.trim().startsWith('|') && i + 1 < lines.length && isSeparator(lines[i + 1])) {
+          const head = cells(line);
+          const align = cells(lines[i + 1]).map(cell => cell.endsWith(':') ? ' class="right"' : '');
+          i += 2;
+          const body = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) { body.push(cells(lines[i])); i++; }
+          const row = (values, tag) => `<tr>${values.map((value, index) => `<${tag}${align[index] || ''}>${inline(value)}</${tag}>`).join('')}</tr>`;
+          html.push(`<div class="table-wrap"><table><thead>${row(head, 'th')}</thead><tbody>${body.map(values => row(values, 'td')).join('')}</tbody></table></div>`);
+          continue;
+        }
+        const bullet = /^\s*[-*]\s+(.*)$/, numbered = /^\s*\d+[.)]\s+(.*)$/;
+        if (bullet.test(line) || numbered.test(line)) {
+          const ordered = numbered.test(line);
+          const pattern = ordered ? numbered : bullet;
+          const items = [];
+          while (i < lines.length && pattern.test(lines[i])) { items.push(lines[i].match(pattern)[1]); i++; }
+          html.push(`<${ordered ? 'ol' : 'ul'}>${items.map(item => `<li>${inline(item)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`);
+          continue;
+        }
+        const paragraph = [];
+        while (i < lines.length && lines[i].trim() && !isBlock(lines[i])) { paragraph.push(lines[i].trim()); i++; }
+        if (!paragraph.length) { paragraph.push(line.trim()); i++; }
+        html.push(`<p>${inline(paragraph.join(' '))}</p>`);
+      }
+      return html.join('');
+    }
+
+    const formatMoney = amount => amount == null
+      ? 'Unavailable'
+      : new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:amount < .01 ? 6 : 4, maximumFractionDigits:6}).format(amount);
+    const formatDuration = milliseconds => {
+      if (milliseconds == null) return '—';
+      const seconds = milliseconds / 1000;
+      return seconds >= 60 ? `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s` : `${seconds.toFixed(1)}s`;
+    };
+    const monitoringStats = usage => {
+      if (!usage) return {cost:'Cost unavailable', time:'Time unavailable', calls:'—'};
+      return {
+        cost: usage.money_usd == null ? 'Cost unavailable' : `${formatMoney(usage.money_usd)}${usage.cost_estimated ? ' est.' : ''}`,
+        time: usage.total_time_ms == null ? 'Time unavailable' : formatDuration(usage.total_time_ms),
+        calls: usage.model_calls == null ? '—' : `${usage.model_calls} calls`,
+      };
+    };
+
+    function renderStageBreakdown(usage) {
+      const container = document.querySelector('#history-stages');
+      const stages = Object.entries(usage?.stages || {}).filter(([, stage]) => stage.calls > 0);
+      const longest = Math.max(...stages.map(([, stage]) => stage.model_time_ms || 0), 1);
+      container.replaceChildren(...stages.map(([name, stage]) => {
+        const row = document.createElement('div'); row.className = 'stage-row';
+        const label = document.createElement('div');
+        const title = document.createElement('span'); title.className = 'stage-name'; title.textContent = name.replaceAll('_', ' ');
+        const calls = document.createElement('span'); calls.className = 'stage-calls'; calls.textContent = `${stage.calls} model call${stage.calls === 1 ? '' : 's'}`;
+        label.append(title, calls);
+        const timing = document.createElement('div');
+        const track = document.createElement('div'); track.className = 'stage-bar-track';
+        const bar = document.createElement('div'); bar.className = 'stage-bar';
+        bar.style.width = `${Math.max(3, (stage.model_time_ms || 0) / longest * 100)}%`;
+        track.append(bar);
+        const time = document.createElement('span'); time.className = 'stage-time'; time.textContent = `Model time ${formatDuration(stage.model_time_ms)}`;
+        timing.append(track, time);
+        const cost = document.createElement('div'); cost.className = 'stage-cost';
+        cost.textContent = stage.money_usd == null ? 'Cost unavailable' : `${formatMoney(stage.money_usd)}${usage.cost_estimated ? ' est.' : ''}`;
+        const callsByKind = Object.entries(stage.calls_by_kind || {}).map(([kind, count]) => `${count} ${kind}`).join(' · ');
+        const sub = document.createElement('small'); sub.textContent = callsByKind || 'LLM usage'; cost.append(sub);
+        row.append(label, timing, cost);
+        return row;
+      }));
+      if (!stages.length) {
+        const empty = document.createElement('p'); empty.className = 'chart-note'; empty.textContent = 'No model-call timing data is available for this report.';
+        container.append(empty);
+      }
+    }
+
+    function selectTab(tab) {
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !selected;
+      });
+      if (tab.id === 'history-tab') loadHistory();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + step + tabs.length) % tabs.length];
+        selectTab(next);
+        next.focus();
+      });
+    });
+
+    async function openHistoryReport(id) {
+      historyStatus.textContent = 'Loading report…';
+      try {
+        const response = await fetch(`/reports/${encodeURIComponent(id)}`);
+        const report = await response.json();
+        if (!response.ok) throw new Error(report.detail || 'Could not load this report.');
+        const context = report.context;
+        const reportStatus = report.status || (report.report ? 'completed' : 'failed');
+        document.querySelector('#history-title').textContent = context?.market_or_asset || report.prompt || 'Market report';
+        document.querySelector('#history-meta').textContent = context
+          ? `${context.start} to ${context.end} · ${context.objective} · ${reportStatus}`
+          : `Status: ${reportStatus}`;
+        document.querySelector('#history-report').innerHTML = renderMarkdown(report.report ||
+          (reportStatus === 'running' ? 'Report generation is still running.' : 'No final report was produced.'));
+        const errorPanel = document.querySelector('#history-agent-errors');
+        const errors = report.agent_errors || [];
+        errorPanel.querySelector('ul').replaceChildren(...errors.map(error => {
+          const item = document.createElement('li');
+          const details = [error.stage, error.agent, error.call_kind, error.attempt && `attempt ${error.attempt}`, error.error_type]
+            .filter(Boolean).join(' · ');
+          item.textContent = `${details}: ${error.message}`;
+          return item;
+        }));
+        errorPanel.hidden = errors.length === 0;
+        const historyGaps = document.querySelector('#history-gaps');
+        const missing = report.missing_information || [];
+        historyGaps.querySelector('ul').replaceChildren(...missing.map(message => {
+          const item = document.createElement('li'); item.textContent = message; return item;
+        }));
+        historyGaps.hidden = missing.length === 0;
+        const historyQuality = document.querySelector('#history-quality');
+        const qualityIssues = report.data_quality || [];
+        historyQuality.querySelector('ul').replaceChildren(...qualityIssues.map(issue => {
+          const item = document.createElement('li');
+          item.textContent = `${issue.severity.toUpperCase()} · ${issue.file}: ${issue.message}${issue.columns?.length ? ` Columns: ${issue.columns.join(', ')}.` : ''}${issue.samples?.length ? ` Timestamps: ${issue.samples.join(', ')}.` : ''}`;
+          return item;
+        }));
+        historyQuality.hidden = qualityIssues.length === 0;
+        const usageResponse = await fetch(`/reports/${encodeURIComponent(id)}/usage`);
+        const usage = await usageResponse.json();
+        const monitor = document.querySelector('#history-monitoring');
+        if (usageResponse.ok) {
+          document.querySelector('#history-time').textContent = usage.total_time_ms == null ? '—' : `${(usage.total_time_ms / 1000).toFixed(2)} s`;
+          document.querySelector('#history-cost').textContent = usage.money_usd == null ? 'Unavailable' : `${formatMoney(usage.money_usd)}${usage.cost_estimated ? ' est.' : ''}`;
+          document.querySelector('#history-tokens').textContent = (usage.token_totals?.total ?? 0).toLocaleString();
+          document.querySelector('#history-calls').textContent = usage.model_calls.toLocaleString();
+          renderStageBreakdown(usage);
+          document.querySelector('#history-events').href = `/reports/${encodeURIComponent(id)}/events`;
+          document.querySelector('#history-usage').href = `/reports/${encodeURIComponent(id)}/usage`;
+          monitor.hidden = false;
+        } else monitor.hidden = true;
+        historyDetail.hidden = false;
+        historyEmpty.hidden = true;
+        historyStatus.textContent = '';
+        historyViewer.scrollIntoView({behavior:'smooth', block:'start'});
+      } catch (error) {
+        historyStatus.textContent = error.message;
+      }
+    }
+
+    async function loadHistory() {
+      historyStatus.textContent = 'Loading reports…';
+      try {
+        const response = await fetch('/reports?limit=50');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Could not load report history.');
+        const reports = data.reports || [];
+        historyList.replaceChildren(...reports.map(report => {
+          const card = document.createElement('article'); card.className = 'history-card';
+          const info = document.createElement('div');
+          const title = document.createElement('h3');
+          const statusValue = report.status || 'completed';
+          title.textContent = report.market_or_asset || 'Market report';
+          const pill = document.createElement('span'); pill.className = `status-pill ${statusValue}`; pill.textContent = statusValue;
+          title.append(' ', pill);
+          const description = document.createElement('p');
+          const date = report.created_at ? new Date(report.created_at).toLocaleString() : 'Date unavailable';
+          const issueCount = report.agent_error_count ? ` · ${report.agent_error_count} agent issue${report.agent_error_count === 1 ? '' : 's'}` : '';
+          description.textContent = `${report.start || '—'} to ${report.end || '—'} · ${date}${report.objective ? ` · ${report.objective}` : ''}${issueCount}`;
+          info.append(title, description);
+          const stats = document.createElement('div'); stats.className = 'history-stats';
+          const summary = monitoringStats(report.monitoring);
+          for (const [label, value] of [['Cost', summary.cost], ['Total time', summary.time], ['Calls', summary.calls]]) {
+            const stat = document.createElement('span'); stat.className = 'history-stat';
+            const name = document.createElement('span'); name.textContent = `${label} `;
+            const strong = document.createElement('strong'); strong.textContent = value;
+            stat.append(name, strong); stats.append(stat);
+          }
+          const open = document.createElement('button'); open.type = 'button'; open.textContent = 'Open report';
+          open.addEventListener('click', () => openHistoryReport(report.id));
+          card.append(info, stats, open);
+          return card;
+        }));
+        historyStatus.textContent = reports.length ? `${reports.length} recent report${reports.length === 1 ? '' : 's'}` : 'No reports yet.';
+      } catch (error) {
+        historyStatus.textContent = error.message;
+      }
+    }
+
+    document.querySelector('#refresh-history').addEventListener('click', loadHistory);
+
+    const dataFile = document.querySelector('#data-file');
+    const dataColumn = document.querySelector('#data-column');
+    const dataStart = document.querySelector('#data-start');
+    const dataEnd = document.querySelector('#data-end');
+    const dataStatus = document.querySelector('#data-status');
+    const chart = document.querySelector('#chart');
+    const seriesQuality = document.querySelector('#series-quality');
+    const seriesCache = new Map();
+    let catalogFiles = [];
+
+    const shortNumber = value => new Intl.NumberFormat('en', {notation:'compact', maximumFractionDigits:2}).format(value);
+    const escapeQuery = value => encodeURIComponent(value);
+
+    async function fetchSeries(file, column) {
+      const key = `${file}\n${column}`;
+      if (seriesCache.has(key)) return seriesCache.get(key);
+      const response = await fetch(`/api/data/series?file=${escapeQuery(file)}&column=${escapeQuery(column)}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'Could not load this metric.');
+      seriesCache.set(key, data);
+      return data;
+    }
+
+    function renderChart(points) {
+      chart.replaceChildren();
+      if (!points.length) {
+        dataStatus.textContent = 'No values are available in this date range.';
+        return;
+      }
+      const width = 1000, height = 320, left = 74, right = 18, top = 18, bottom = 38;
+      const values = points.map(point => point.value);
+      const min = Math.min(...values), max = Math.max(...values);
+      const span = max - min || Math.abs(max) || 1;
+      const x = index => left + index * (width - left - right) / Math.max(points.length - 1, 1);
+      const y = value => top + (max - value) * (height - top - bottom) / span;
+      [0, .5, 1].forEach(fraction => {
+        const yy = top + fraction * (height - top - bottom);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', left); line.setAttribute('x2', width-right);
+        line.setAttribute('y1', yy); line.setAttribute('y2', yy); line.setAttribute('class', 'chart-grid');
+        chart.append(line);
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', left-10); label.setAttribute('y', yy+4); label.setAttribute('text-anchor','end');
+        label.setAttribute('class','chart-label'); label.textContent = shortNumber(max - fraction * span); chart.append(label);
+      });
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      path.setAttribute('class','chart-line');
+      path.setAttribute('points', points.map((point,index) => `${x(index)},${y(point.value)}`).join(' '));
+      chart.append(path);
+      const first = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      first.setAttribute('x',left); first.setAttribute('y',height-8); first.setAttribute('class','chart-label'); first.textContent=points[0].date;
+      const last = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      last.setAttribute('x',width-right); last.setAttribute('y',height-8); last.setAttribute('text-anchor','end'); last.setAttribute('class','chart-label'); last.textContent=points[points.length-1].date;
+      chart.append(first,last);
+    }
+
+    async function loadSelectedSeries(resetDates = false) {
+      const file = dataFile.value, column = dataColumn.value;
+      if (!file || !column) return;
+      dataStatus.textContent = 'Loading metric…';
+      try {
+        const full = await fetchSeries(file, column);
+        if (!full.first || !full.last) {
+          renderChart([]);
+          dataStart.value = ''; dataEnd.value = '';
+          dataStatus.textContent = 'This column has no values.';
+          return;
+        }
+        dataStart.min = full.first; dataStart.max = full.last;
+        dataEnd.min = full.first; dataEnd.max = full.last;
+        if (resetDates || !dataStart.value || !dataEnd.value) {
+          dataStart.value = full.first; dataEnd.value = full.last;
+        } else {
+          dataStart.value = dataStart.value < full.first ? full.first : dataStart.value;
+          dataEnd.value = dataEnd.value > full.last ? full.last : dataEnd.value;
+        }
+        if (dataStart.value > dataEnd.value) dataStart.value = dataEnd.value;
+        const points = full.points.filter(point => point.date >= dataStart.value && point.date <= dataEnd.value);
+        renderChart(points);
+        dataStatus.textContent = `${full.description} · ${points.length.toLocaleString()} daily observations`;
+        document.querySelector('#coverage').textContent = `Column coverage: ${full.first} to ${full.last}`;
+        document.querySelector('#aggregation').textContent = full.aggregation;
+        seriesQuality.replaceChildren(...full.data_quality.map(issue => {
+          const item = document.createElement('li');
+          item.textContent = `${issue.severity.toUpperCase()}: ${issue.message} ${issue.samples.length ? `Affected timestamps: ${issue.samples.join(', ')}.` : ''}`;
+          return item;
+        }));
+        document.querySelector('#series-quality-note').hidden = full.data_quality.length === 0;
+      } catch (error) {
+        dataStatus.textContent = error.message;
+      }
+    }
+
+    async function loadCatalog() {
+      try {
+        const response = await fetch('/api/data/catalog');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Could not load the data catalog.');
+        catalogFiles = data.files;
+        dataFile.replaceChildren(...catalogFiles.map(source => {
+          const option = document.createElement('option'); option.value = source.file; option.textContent = source.file; return option;
+        }));
+        if (!catalogFiles.length) throw new Error(data.unavailable.join('; ') || 'No data files are available.');
+        populateColumns();
+        dataStatus.textContent = 'Catalog loaded.';
+        await loadSelectedSeries(true);
+      } catch (error) { dataStatus.textContent = error.message; }
+    }
+
+    function populateColumns() {
+      const source = catalogFiles.find(item => item.file === dataFile.value);
+      dataColumn.replaceChildren(...(source?.columns || []).map(column => {
+        const option = document.createElement('option'); option.value = column; option.textContent = column; return option;
+      }));
+    }
+
+    dataFile.addEventListener('change', () => { populateColumns(); loadSelectedSeries(true); });
+    dataColumn.addEventListener('change', () => loadSelectedSeries(true));
+    dataStart.addEventListener('change', () => loadSelectedSeries());
+    dataEnd.addEventListener('change', () => loadSelectedSeries());
+    loadCatalog();
+
+    const POLL_INTERVAL_MS = 2000;
+    const POLL_TIMEOUT_MS = 20 * 60 * 1000;
+
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    // The request returns at once with the report id; the report is read until its steps finish.
+    async function waitForReport(id) {
+      const deadline = Date.now() + POLL_TIMEOUT_MS;
+      while (Date.now() < deadline) {
+        const response = await fetch(`/reports/${encodeURIComponent(id)}`);
+        if (response.ok) {
+          const report = await response.json();
+          if (report.status !== 'running') return report;
+          const finished = new Set((report.steps?.items || []).map(step => step.kind));
+          status.textContent = `Analyzing sources and preparing the report… (${finished.size} stage${finished.size === 1 ? '' : 's'} finished)`;
+        } else if (response.status !== 404) {
+          throw new Error('The report could not be read.');
+        }
+        await sleep(POLL_INTERVAL_MS);
+      }
+      throw new Error('The report is taking longer than expected. It will appear in Report history when it finishes.');
+    }
+
+    async function loadMonitoring(id) {
+      try {
+        const response = await fetch(`/reports/${encodeURIComponent(id)}/usage`);
+        return response.ok ? await response.json() : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function failureMessage(data) {
+      const error = (data.agent_errors || []).find(item => item.event === 'workflow_failed') || data.agent_errors?.[0];
+      return error?.message ? `The report could not be completed: ${error.message}` : 'The report could not be completed.';
+    }
+
+    function renderReport(data, monitoring) {
+      document.querySelector('#report').innerHTML = renderMarkdown(data.report);
+      gaps.querySelector('ul').replaceChildren(...(data.missing_information || []).map(message => {
+        const item = document.createElement('li');
+        item.textContent = message;
+        return item;
+      }));
+      gaps.hidden = !data.missing_information?.length;
+      const quality = document.querySelector('#report-quality');
+      quality.querySelector('ul').replaceChildren(...(data.data_quality || []).map(issue => {
+        const item = document.createElement('li');
+        item.textContent = `${issue.severity.toUpperCase()} · ${issue.file}: ${issue.message}${issue.columns.length ? ` Columns: ${issue.columns.join(', ')}.` : ''}${issue.samples.length ? ` Timestamps: ${issue.samples.join(', ')}.` : ''}`;
+        return item;
+      }));
+      document.querySelector('#report-quality-note').hidden = !data.data_quality?.length;
+      quality.hidden = !data.data_quality?.length;
+      const monitoringPanel = document.querySelector('#monitoring');
+      if (monitoring) {
+        document.querySelector('#run-time').textContent = monitoring.total_time_ms == null ? 'In progress' : `${(monitoring.total_time_ms / 1000).toFixed(2)} s`;
+        document.querySelector('#run-cost').textContent = monitoring.money_usd == null ? 'Unavailable' : `${formatMoney(monitoring.money_usd)} est.`;
+        document.querySelector('#run-tokens').textContent = (monitoring.token_totals?.total ?? 0).toLocaleString();
+        document.querySelector('#run-calls').textContent = monitoring.model_calls.toLocaleString();
+        document.querySelector('#run-events').href = `/reports/${encodeURIComponent(data.id)}/events`;
+        document.querySelector('#run-usage').href = `/reports/${encodeURIComponent(data.id)}/usage`;
+        monitoringPanel.hidden = false;
+      } else monitoringPanel.hidden = true;
+      result.querySelector('pre').textContent = JSON.stringify({
+        id: data.id,
+        file_analyses: data.file_analyses,
+        evidence: data.evidence,
+        data_quality: data.data_quality,
+        monitoring,
+        synthesis: data.synthesis
+      }, null, 2);
+      result.hidden = false;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const text = prompt.value.trim();
+      if (!text || button.disabled) return;
+
+      button.disabled = true;
+      prompt.readOnly = true;
+      result.hidden = true;
+      status.classList.remove('error');
+      status.textContent = 'Analyzing sources and preparing the report…';
+
+      try {
+        const response = await fetch('/reports', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({prompt: text})
+        });
+        const accepted = await response.json();
+        if (!response.ok) throw new Error(typeof accepted.detail === 'string' ? accepted.detail : 'The report could not be requested.');
+
+        loadHistory();
+        const data = await waitForReport(accepted.id);
+        if (data.status !== 'completed') throw new Error(failureMessage(data));
+        renderReport(data, await loadMonitoring(data.id));
+        status.textContent = 'Report generated.';
+        loadHistory();
+      } catch (error) {
+        status.classList.add('error');
+        status.textContent = `${error.message} If the run failed, its details are available in Report history.`;
+        await loadHistory();
+      } finally {
+        button.disabled = false;
+        prompt.readOnly = false;
+      }
+    });
+  </script>
+</body>
+</html>

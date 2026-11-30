@@ -1,0 +1,85 @@
+{
+  "values": [
+    {
+      "metric": "mean_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 280729010.9787,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "median_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 243889325.58749998,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "volume_spike_count_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 1.0,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "volume_contraction_count_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 3.0,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "volume_return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": -0.15986518761663693,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "volume_zscore_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.9561915637977219,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "latest_value",
+      "asset": "BTCUSDT",
+      "window": "1d",
+      "value": 100648845.3603,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "volume_percentile_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 1.0,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    }
+  ],
+  "warnings": []
+}

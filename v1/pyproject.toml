@@ -1,0 +1,21 @@
+[project]
+name = "iqana"
+version = "0.1.0"
+description = "Workflow de recerca multi-agent."
+requires-python = ">=3.10"
+dependencies = [
+    "openai-agents",
+    "openai",
+    "pandas",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

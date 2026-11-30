@@ -1,0 +1,40 @@
+{"ts": "2026-11-30T19:35:09.333993+00:00", "run_id": "20261130T193509Z-97182e", "event": "run_started", "file": "/private/var/folders/q2/lgggx0p50hqbc0tv277w2h740000gp/T/pytest-of-isaac.olle/pytest-23/test_the_whole_pipeline_runs_o0/prices.csv"}
+{"ts": "2026-11-30T19:35:09.334350+00:00", "run_id": "20261130T193509Z-97182e", "event": "analysis_started", "analysis_id": "20261130T193509Z-97182e", "step": "analysis", "file": "/private/var/folders/q2/lgggx0p50hqbc0tv277w2h740000gp/T/pytest-of-isaac.olle/pytest-23/test_the_whole_pipeline_runs_o0/prices.csv", "start_date": null, "end_date": null, "criticism": true}
+{"ts": "2026-11-30T19:35:09.340861+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "contexter"}
+{"ts": "2026-11-30T19:35:09.366804+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_started", "stage": "contexter", "attempt": 1}
+{"ts": "2026-11-30T19:35:09.372481+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review", "stage": "contexter", "attempt": 1, "accepted": true, "duration_seconds": 0.006, "objections": [], "risks": [], "required_changes": []}
+{"ts": "2026-11-30T19:35:09.378356+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "contexter", "status": "completed", "duration_seconds": 0.037}
+{"ts": "2026-11-30T19:35:09.382612+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review_set", "analysis_id": "20261130T193509Z-97182e", "step": "contexter", "accepted": true}
+{"ts": "2026-11-30T19:35:09.388517+00:00", "run_id": "20261130T193509Z-97182e", "event": "context_set", "analysis_id": "20261130T193509Z-97182e", "step": "contexter", "regime": "sideways"}
+{"ts": "2026-11-30T19:35:09.395111+00:00", "run_id": "20261130T193509Z-97182e", "event": "context_created", "regime": "sideways", "gaps": []}
+{"ts": "2026-11-30T19:35:09.399590+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "planner"}
+{"ts": "2026-11-30T19:35:09.403047+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_started", "stage": "planner", "attempt": 1}
+{"ts": "2026-11-30T19:35:09.406454+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review", "stage": "planner", "attempt": 1, "accepted": true, "duration_seconds": 0.003, "objections": [], "risks": [], "required_changes": []}
+{"ts": "2026-11-30T19:35:09.409229+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "planner", "status": "completed", "duration_seconds": 0.01}
+{"ts": "2026-11-30T19:35:09.411915+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review_set", "analysis_id": "20261130T193509Z-97182e", "step": "planner", "accepted": true}
+{"ts": "2026-11-30T19:35:09.414579+00:00", "run_id": "20261130T193509Z-97182e", "event": "plan_set", "analysis_id": "20261130T193509Z-97182e", "step": "planner", "metrics": ["return_7d", "realized_vol_30d"], "windows": ["7d", "30d"]}
+{"ts": "2026-11-30T19:35:09.417807+00:00", "run_id": "20261130T193509Z-97182e", "event": "planner_output", "questions": ["Quin és el règim actual?"], "assets": ["BTCUSDT"], "metrics": ["return_7d", "realized_vol_30d"], "windows": ["7d", "30d"], "justification": {"return_7d": "mesura el moviment recent", "realized_vol_30d": "mesura el risc recent"}, "not_covered": []}
+{"ts": "2026-11-30T19:35:09.420866+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "metric_calculator"}
+{"ts": "2026-11-30T19:35:09.424829+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "metric_calculator", "status": "completed", "duration_seconds": 0.004}
+{"ts": "2026-11-30T19:35:09.427750+00:00", "run_id": "20261130T193509Z-97182e", "event": "metrics_set", "analysis_id": "20261130T193509Z-97182e", "step": "metric_calculator", "count": 2}
+{"ts": "2026-11-30T19:35:09.430484+00:00", "run_id": "20261130T193509Z-97182e", "event": "metrics_calculated", "values": [{"metric": "return_7d", "asset": "BTCUSDT", "window": "7d", "value": 0.008838383838383868, "available": true, "reason": null}, {"metric": "realized_vol_30d", "asset": "BTCUSDT", "window": "30d", "value": 1.4344626973602783e-05, "available": true, "reason": null}], "warnings": []}
+{"ts": "2026-11-30T19:35:09.433199+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "data_analyst"}
+{"ts": "2026-11-30T19:35:09.435567+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_started", "stage": "data_analyst", "attempt": 1}
+{"ts": "2026-11-30T19:35:09.437529+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review", "stage": "data_analyst", "attempt": 1, "accepted": true, "duration_seconds": 0.002, "objections": [], "risks": [], "required_changes": []}
+{"ts": "2026-11-30T19:35:09.440363+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "data_analyst", "status": "completed", "duration_seconds": 0.007}
+{"ts": "2026-11-30T19:35:09.442619+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review_set", "analysis_id": "20261130T193509Z-97182e", "step": "data_analyst", "accepted": true}
+{"ts": "2026-11-30T19:35:09.444909+00:00", "run_id": "20261130T193509Z-97182e", "event": "data_analysis_set", "analysis_id": "20261130T193509Z-97182e", "step": "data_analyst", "prediction": "sideways"}
+{"ts": "2026-11-30T19:35:09.447174+00:00", "run_id": "20261130T193509Z-97182e", "event": "data_analysis", "next_candle_prediction": "sideways", "buy": false, "signal": "hold", "confidence": 0.5, "summary": "[mock] no-buy signal", "evidence": [], "risks": ["mock output"], "conditions": ["replace mock with a real model"], "missing_evidence": [], "requested_metrics": []}
+{"ts": "2026-11-30T19:35:09.449071+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "insight_generator"}
+{"ts": "2026-11-30T19:35:09.452365+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_started", "stage": "insight_generator", "attempt": 1}
+{"ts": "2026-11-30T19:35:09.454799+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review", "stage": "insight_generator", "attempt": 1, "accepted": true, "duration_seconds": 0.002, "objections": [], "risks": [], "required_changes": []}
+{"ts": "2026-11-30T19:35:09.458175+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "insight_generator", "status": "completed", "duration_seconds": 0.009}
+{"ts": "2026-11-30T19:35:09.460419+00:00", "run_id": "20261130T193509Z-97182e", "event": "critic_review_set", "analysis_id": "20261130T193509Z-97182e", "step": "insight_generator", "accepted": true}
+{"ts": "2026-11-30T19:35:09.463402+00:00", "run_id": "20261130T193509Z-97182e", "event": "insights_set", "analysis_id": "20261130T193509Z-97182e", "step": "insight_generator", "headline": "[mock] context and signal synthesized"}
+{"ts": "2026-11-30T19:35:09.465487+00:00", "run_id": "20261130T193509Z-97182e", "event": "insight_generation", "headline": "[mock] context and signal synthesized", "insights": [], "signal_explanation": "[mock] no independent interpretation", "contradictions": [], "risks": ["mock output"], "conditions_to_reconsider": [], "follow_up_questions": []}
+{"ts": "2026-11-30T19:35:09.467880+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_started", "stage": "reporter"}
+{"ts": "2026-11-30T19:35:09.470418+00:00", "run_id": "20261130T193509Z-97182e", "event": "step_finished", "stage": "reporter", "status": "completed", "duration_seconds": 0.003}
+{"ts": "2026-11-30T19:35:09.473698+00:00", "run_id": "20261130T193509Z-97182e", "event": "final_report_set", "analysis_id": "20261130T193509Z-97182e", "step": "reporter"}
+{"ts": "2026-11-30T19:35:09.476881+00:00", "run_id": "20261130T193509Z-97182e", "event": "report_generated", "executive_summary": "[mock] report generated"}
+{"ts": "2026-11-30T19:35:09.480039+00:00", "run_id": "20261130T193509Z-97182e", "event": "analysis_finished", "analysis_id": "20261130T193509Z-97182e", "step": "analysis", "duration_seconds": 0.146}
+{"ts": "2026-11-30T19:35:09.483006+00:00", "run_id": "20261130T193509Z-97182e", "event": "run_finished", "duration_seconds": 0.146}

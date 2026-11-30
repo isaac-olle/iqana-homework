@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+node_modules/
+dist/
+.pytest_cache/
+/v2/outputs/
+!v2/.env.example

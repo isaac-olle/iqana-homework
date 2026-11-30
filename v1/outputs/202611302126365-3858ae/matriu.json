@@ -1,0 +1,93 @@
+{
+  "values": [
+    {
+      "metric": "return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": 0.028898560185342426,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "return_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.0664422346680229,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "trend_slope_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.00562728098950689,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "trend_slope_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.005090196052276761,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "realized_vol_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.02440267155354485,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "realized_vol_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": 0.030817145395480146,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": -0.018688389798526495,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.15264812097779668,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.3630735652068958,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "range_pos_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.16265006919212563,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "range_pos_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": 0.05783572780206588,
+      "available": true,
+      "reason": null
+    }
+  ],
+  "warnings": []
+}

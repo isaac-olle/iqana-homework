@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "metric": "return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": 0.06141015921152415,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "trend_slope_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.00042813682357045225,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "realized_vol_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.012251931754589555,
+      "available": true,
+      "reason": null
+    }
+  ],
+  "warnings": []
+}

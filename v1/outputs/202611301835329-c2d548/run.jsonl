@@ -1,0 +1,1 @@
+{"ts": "2026-11-30T18:35:33.052830+00:00", "run_id": "202611301835329-c2d548", "event": "analysis_failed", "error": "'NoneType' object has no attribute 'execute'"}

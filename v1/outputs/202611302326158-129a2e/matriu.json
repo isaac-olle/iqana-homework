@@ -1,0 +1,95 @@
+{
+  "values": [
+    {
+      "metric": "btc_mvrv_z_score::latest",
+      "asset": "BTCUSDT",
+      "window": "1d",
+      "value": 1.700171121083976,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 1
+    },
+    {
+      "metric": "btc_mvrv_z_score::mean_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 1.937661691783358,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_mvrv_z_score::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.5514273619160239,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_percent_upply_in_profit::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.15951494302178026,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_adjusted_sopr::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.002236464533949656,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_supply_adjusted_cdd::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.49290317697238195,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_realized_profit_by_lth/sth_subset_lth::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 335246783.5474277,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_realized_profit_by_lth/sth_subset_sth::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -65493407.02364123,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    },
+    {
+      "metric": "btc_price::change_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -9090.308300000004,
+      "available": true,
+      "reason": null,
+      "as_of": "2025-11-11",
+      "observations": 30
+    }
+  ],
+  "warnings": []
+}

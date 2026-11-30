@@ -1,0 +1,45 @@
+{
+  "values": [
+    {
+      "metric": "return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": -0.0061671334628954355,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": -0.0061671334628954355,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.15007754429497622,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.08085197900674923,
+      "available": true,
+      "reason": null
+    },
+    {
+      "metric": "realized_vol_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.020717862651483312,
+      "available": true,
+      "reason": null
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,95 @@
+{
+  "values": [
+    {
+      "metric": "return_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.10856302658295802,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "trend_slope_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.0024096365679435188,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "realized_vol_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.013923151070412004,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "realized_vol_90d",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": 0.020067150898944095,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "90d",
+      "value": -0.1660232773031447,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": -0.01464689669263286,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "drawdown_from_max",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": -0.01464689669263286,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "return_30d",
+      "asset": "BTCUSDT",
+      "window": "30d",
+      "value": 0.10773465921746217,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    },
+    {
+      "metric": "return_7d",
+      "asset": "BTCUSDT",
+      "window": "7d",
+      "value": 0.05391507622213676,
+      "available": true,
+      "reason": null,
+      "as_of": null,
+      "observations": null
+    }
+  ],
+  "warnings": []
+}

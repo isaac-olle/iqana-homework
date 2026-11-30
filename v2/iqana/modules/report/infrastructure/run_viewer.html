@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqana run viewer</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d2321; --muted: #66706c; --line: #e2e4e1;
+    --accent: #0b6b4f; --ok: #127a4a; --ok-bg: #e3f4ea; --bad: #b3261e; --bad-bg: #fbe7e5;
+    --warn: #8a5a00; --warn-bg: #fdf1d8; --code: #f1f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --panel: #1c211f; --text: #e6ebe8; --muted: #9aa5a0; --line: #2d3431;
+      --accent: #5fd0a5; --ok: #6fdc9f; --ok-bg: #173325; --bad: #ff8a80; --bad-bg: #3a1a18;
+      --warn: #f2c46b; --warn-bg: #3a2e14; --code: #232926;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  .muted { color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 18px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .completed, .good, .excellent, .approved { color: var(--ok); background: var(--ok-bg); }
+  .failed, .error, .poor, .rejected { color: var(--bad); background: var(--bad-bg); }
+  .running, .warning, .acceptable { color: var(--warn); background: var(--warn-bg); }
+  .info { color: var(--muted); background: var(--code); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+  td.basis { min-width: 240px; }
+  details { margin: 6px 0; }
+  summary { cursor: pointer; }
+  pre { background: var(--code); border-radius: 8px; padding: 10px; overflow: auto; max-height: 420px;
+        font-size: 12px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+  .report h1 { font-size: 20px; } .report h2 { font-size: 17px; margin-top: 20px; } .report h3 { font-size: 15px; }
+  .report table { margin: 8px 0; }
+  .feedback { margin: 4px 0 0; font-size: 13px; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<main id="app"><p>Loading…</p></main>
+<script id="run-data" type="application/json">/*RUN_DATA*/null</script>
+<script>
+const run = JSON.parse(document.getElementById('run-data').textContent);
+const app = document.getElementById('app');
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const badge = value => value ? `<span class="badge ${esc(String(value).toLowerCase())}">${esc(value)}</span>` : '';
+const ms = value => value == null ? '—' : value < 1000 ? `${Math.round(value)} ms` : value < 60000 ? `${(value / 1000).toFixed(1)} s` : `${Math.floor(value / 60000)} min ${Math.round(value % 60000 / 1000)} s`;
+const usd = value => value == null ? '—' : `$${Number(value).toFixed(4)}`;
+const time = value => value ? new Date(value).toISOString().replace('T', ' ').slice(0, 19) : '—';
+const json = (label, value) => value == null ? '' : `<details><summary>${esc(label)}</summary><pre>${esc(JSON.stringify(value, null, 2))}</pre></details>`;
+
+function inline(text) {
+  return esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function markdown(text) {
+  const lines = String(text || '').split('\n');
+  const out = [];
+  let list = false;
+  let table = [];
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(row => !/^\s*\|?\s*:?-{2,}/.test(row)).map(row => row.trim().replace(/^\||\|$/g, '').split('|'));
+    const [head, ...body] = rows;
+    out.push('<div class="scroll"><table><thead><tr>' + head.map(c => `<th>${inline(c.trim())}</th>`).join('') + '</tr></thead><tbody>'
+      + body.map(r => '<tr>' + r.map(c => `<td>${inline(c.trim())}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>');
+    table = [];
+  };
+  for (const line of lines) {
+    if (/^\s*\|/.test(line)) { table.push(line); continue; }
+    flushTable();
+    const bullet = line.match(/^\s*[-*]\s+(.*)/);
+    if (bullet) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inline(bullet[1])}</li>`); continue; }
+    if (list) { out.push('</ul>'); list = false; }
+    const heading = line.match(/^(#{1,4})\s+(.*)/);
+    if (heading) { out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`); continue; }
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  flushTable();
+  if (list) out.push('</ul>');
+  return out.join('');
+}
+
+function critic(steps) {
+  if (!steps || !steps.length) return '<span class="muted">—</span>';
+  return steps.map(step => `${badge(step.rating || step.status)} <span class="muted">#${esc(step.attempt)}</span>`
+    + (step.feedback ? `<div class="feedback muted">${esc(step.feedback)}</div>` : '')).join('<br>');
+}
+
+function stepRow(step) {
+  const output = step.result ?? step.findings ?? step.insights ?? step.chunks ?? (step.file_analyses ? '(see file analyses below)' : null);
+  return `<tr>
+    <td><b>${esc(step.kind)}</b>${step.file ? `<div class="muted">${esc(step.file)}</div>` : ''}</td>
+    <td>${badge(step.status)}</td>
+    <td>${time(step.started_at)}</td>
+    <td class="num">${ms(step.duration_ms)}</td>
+    <td class="num">${usd(step.cost_usd)}</td>
+    <td>${critic(step.critic_steps)}</td>
+    <td>${step.error ? `<span class="badge failed">error</span> ${esc(step.error)}` : ''}
+        ${json('input', step.input)}${json('output', output)}</td>
+  </tr>`;
+}
+
+function stepsTable(steps) {
+  return `<div class="scroll"><table><thead><tr><th>Step</th><th>Status</th><th>Started (UTC)</th><th>Time</th><th>Cost</th><th>Critic reviews</th><th>Details</th></tr></thead>
+    <tbody>${steps.map(stepRow).join('')}</tbody></table></div>`;
+}
+
+function measurements(evidence) {
+  if (!evidence || !evidence.length) return '<p class="muted">No measurements.</p>';
+  return `<div class="scroll"><table><thead><tr><th>File</th><th>Column</th><th>Operation</th><th>Window</th><th>Valid days</th><th>Value</th><th>Basis</th></tr></thead><tbody>`
+    + evidence.map(item => `<tr><td>${esc(item.file)}</td><td>${esc(item.column)}</td><td>${esc(item.operation)}</td>
+      <td class="nowrap">${esc(item.window)}</td><td class="num">${esc(item.valid_days)}</td>
+      <td class="num">${esc(item.value ?? item.error ?? '—')}</td>
+      <td class="muted basis">${esc(item.temporal_basis?.aggregation || '')}</td></tr>`).join('')
+    + '</tbody></table></div>';
+}
+
+function render() {
+  if (!run) { app.innerHTML = '<p>No run data.</p>'; return; }
+  const report = run.report;
+  const usage = run.monitoring?.usage || {};
+  const events = run.monitoring?.events || [];
+  const steps = report.steps?.items || [];
+  const fileAnalyzer = steps.find(step => step.kind === 'file_analyzer');
+  const html = [];
+
+  html.push(`<h1>${esc(report.prompt)}</h1>
+    <div class="muted">Run ${esc(report.id)} · requested ${time(report.requested_at)} UTC · ${badge(report.status)}</div>
+    <div class="stats">
+      <div class="stat"><span class="muted">Elapsed</span><b>${ms(report.total_duration_ms)}</b></div>
+      <div class="stat"><span class="muted">Model calls</span><b>${esc(usage.model_calls ?? '—')}</b></div>
+      <div class="stat"><span class="muted">Cost${usage.cost_estimated ? ' (estimated)' : ''}</span><b>${usd(usage.money_usd)}</b></div>
+      <div class="stat"><span class="muted">Tokens</span><b>${esc(usage.token_totals?.total ?? '—')}</b></div>
+    </div>`);
+
+  if (report.agent_errors?.length) {
+    html.push('<h2>Errors and rejections</h2><div class="panel scroll"><table><thead><tr><th>Event</th><th>Stage</th><th>Message</th></tr></thead><tbody>'
+      + report.agent_errors.map(e => `<tr><td>${badge(e.event)}</td><td>${esc(e.stage)}</td><td>${esc(e.message)}</td></tr>`).join('')
+      + '</tbody></table></div>');
+  }
+
+  html.push('<h2>Report</h2>');
+  html.push(report.report ? `<div class="panel report">${markdown(report.report)}</div>`
+    : `<div class="panel muted">No report: the run ${esc(report.status)}.</div>`);
+
+  html.push('<h2>Pipeline</h2><p class="muted">Each step reacted to the previous step\'s event. Open a row for the exact input and output; the Critic column lists every review with its feedback.</p>');
+  html.push(`<div class="panel">${stepsTable(steps)}</div>`);
+
+  for (const analysis of fileAnalyzer?.file_analyses || []) {
+    const inner = analysis.steps?.items || analysis.steps || [];
+    html.push(`<h2>File analysis · ${esc(analysis.file)}</h2><div class="panel">${stepsTable(inner)}
+      <h3>Deterministic measurements (Python tools the Data Analyzer asked for)</h3>${measurements(analysis.evidence)}
+      ${json('findings', analysis.findings)}${json('insights', analysis.insights)}
+      ${analysis.missing_information?.length ? `<h3>Gaps</h3><ul>${analysis.missing_information.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}</div>`);
+  }
+
+  if (report.data_quality?.length) {
+    html.push('<h2>Data quality checks</h2><div class="panel scroll"><table><thead><tr><th>Severity</th><th>File</th><th>Check</th><th>Message</th><th>Samples</th></tr></thead><tbody>'
+      + report.data_quality.map(q => `<tr><td>${badge(q.severity)}</td><td>${esc(q.file)}</td><td>${esc(q.code)}</td><td>${esc(q.message)}${q.columns?.length ? `<div class="muted">${esc(q.columns.join(', '))}</div>` : ''}</td><td class="muted">${esc((q.samples || []).slice(0, 3).join(', '))}</td></tr>`).join('')
+      + '</tbody></table></div>');
+  }
+
+  if (report.missing_information?.length) {
+    html.push(`<h2>Information the run could not use</h2><div class="panel"><ul>${report.missing_information.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>`);
+  }
+
+  html.push(`<h2>Model calls (${events.length} events)</h2><div class="panel scroll"><table><thead><tr><th>Time (UTC)</th><th>Event</th><th>Stage</th><th>Agent</th><th>Kind</th><th>Attempt</th><th>Duration</th><th>Tokens</th><th>Cost</th><th>Error</th></tr></thead><tbody>`
+    + events.map(e => `<tr><td>${time(e.timestamp)}</td><td>${badge(e.event?.endsWith('failed') ? 'failed' : null) || ''} ${esc(e.event)}</td>
+      <td>${esc(e.stage)}</td><td>${esc(e.agent)}</td><td>${esc(e.call_kind)}</td><td class="num">${esc(e.attempt ?? '')}</td>
+      <td class="num">${ms(e.time_ms)}</td><td class="num">${esc(e.tokens?.total ?? '')}</td><td class="num">${e.money_usd == null ? '' : usd(e.money_usd)}</td>
+      <td>${esc(e.error_message || '')}</td></tr>`).join('')
+    + '</tbody></table></div>');
+
+  html.push(`<h2>Raw data</h2>${json('run.json', run)}`);
+  app.innerHTML = html.join('');
+}
+
+render();
+</script>
+</body>
+</html>
